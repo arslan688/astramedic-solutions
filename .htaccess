@@ -12,6 +12,11 @@ Options -Indexes
 Require all denied
 </FilesMatch>
 
+# Redirect external .php requests to clean URLs (only for non-POST requests)
+RewriteCond %{REQUEST_METHOD} !POST
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.php[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
+
 # Redirect external .php requests to clean URLs (301 Permanent Redirect for SEO)
 
 RewriteCond %{THE_REQUEST} \s/+(.+?)\.php[\s?] [NC]

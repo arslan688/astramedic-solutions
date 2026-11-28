@@ -239,6 +239,29 @@
   text-align: center;
 }
 
+.no-jobs-message {
+  display: none;
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 22px 30px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.8;
+  font-weight: 500;
+  color: #555;
+  background-color: #fff8f6;
+  border: 1px solid #f5d5cf;
+  border-left: 4px solid #e74c3c;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.no-jobs-message i {
+  color: #e74c3c;
+  font-size: 17px;
+  margin-right: 8px;
+}
+
 .w-100 {
   width: 100%;
 }
@@ -314,10 +337,13 @@ textarea.form-control {
 
 .hidden-honeypot {
   display: none !important;
-  position: absolute;
-  left: -9999px;
-  opacity: 0;
-  pointer-events: none;
+  position: absolute !important;
+  left: -9999px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
 }
 
 .job-modal-overlay {
@@ -393,6 +419,51 @@ textarea.form-control {
   margin-bottom: 10px;
 }
 
+/* A valid, nonempty field gets a quiet green confirmation. */
+.contact-form .form-group.is-valid .form-control,
+.career-form .form-group.is-valid .form-control {
+  border-color: #59a77b;
+  background-color: #f6fcf8;
+}
+
+.contact-form .form-group.is-valid .form-control:focus,
+.career-form .form-group.is-valid .form-control:focus {
+  outline: none;
+  border-color: #398b60;
+  background-color: #f6fcf8;
+  box-shadow: 0 0 0 3px rgba(57, 139, 96, 0.12);
+}
+
+/* Invalid fields show the error clearly on blur and while being corrected. */
+.contact-form .form-group.has-error .form-control,
+.career-form .form-group.has-error .form-control {
+  border-color: #cf4545;
+  background-color: #fff8f8;
+}
+
+.contact-form .form-group.has-error .form-control:focus,
+.career-form .form-group.has-error .form-control:focus {
+  outline: none;
+  border-color: #cf4545;
+  box-shadow: 0 0 0 3px rgba(207, 69, 69, 0.11);
+}
+
+.contact-form .form-group .error-text,
+.career-form .form-group .error-text {
+  display: none;
+  color: #b4232e;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-top: 5px;
+  text-align: left;
+}
+
+.contact-form .form-group.has-error .error-text,
+.career-form .form-group.has-error .error-text {
+  display: block;
+}
+
 @media (max-width: 991px) {
   .hero-grid {
     grid-template-columns: 1fr;
@@ -440,5 +511,12 @@ textarea.form-control {
 
   .modal-body {
     padding: 30px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-form .form-control,
+  .career-form .form-control {
+    transition: none;
   }
 }

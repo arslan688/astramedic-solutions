@@ -1,99 +1,154 @@
 /* STREAMING_CHUNK: Styling the main form container */
 .contact-form-container {
-    background-color: var(--color-bg-site);
-    padding: 40px;
-    border-radius: 8px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    width: 100%;
-    max-width: 800px;
-    margin: 0 auto;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px 10px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.astramedic-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
 }
 
 /* STREAMING_CHUNK: Form row grid for side-by-side inputs */
 .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
 
 .form-group {
-    margin-bottom: 24px;
-    position: relative;
+  margin-bottom: 24px;
+  position: relative;
 }
 
 /* STREAMING_CHUNK: Label typography */
 .form-label {
-    display: block;
-    font-weight: 600;
-    margin-bottom: 8px;
-    color: var(--color-text-dark);
-    font-size: 15px;
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--color-text-dark);
+  font-size: 15px;
 }
 
 /* STREAMING_CHUNK: Standardizing input, select, and textarea aesthetics */
 .form-control {
-    width: 100%;
-    padding: 14px 16px;
-    font-family: var(--font-body);
-    font-size: var(--font-size-base);
-    color: var(--color-text-dark);
-    background-color: var(--color-bg-section-light);
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    border-radius: 5px;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  width: 100%;
+  padding: 14px 16px;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  color: var(--color-text-dark);
+  background-color: var(--color-bg-section-light);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
 }
 
 .form-control::placeholder {
-    color: #999;
+  color: #999;
 }
 
 /* STREAMING_CHUNK: Focus state interactions utilizing primary brand color */
 .form-control:focus {
-    outline: none;
-    border-color: var(--color-primary);
-    background-color: var(--color-bg-site);
-    box-shadow: 0 0 0 3px rgba(2, 116, 190, 0.15);
+  outline: none;
+  border-color: var(--color-primary);
+  background-color: var(--color-bg-site);
+  box-shadow: 0 0 0 3px rgba(2, 116, 190, 0.15);
 }
 
 textarea.form-control {
-    resize: vertical;
-    min-height: 120px;
+  resize: vertical;
+  min-height: 120px;
 }
 
 /* STREAMING_CHUNK: Validation error states */
 .form-group.has-error .form-control {
-    border-color: #E74C3C;
-    background-color: #FDEDED;
+  border-color: #e74c3c;
+  background-color: #fdeded;
 }
 
 .form-group.has-error .form-control:focus {
-    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.15);
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.15);
 }
 
 .error-text {
-    display: none;
-    color: #E74C3C;
-    font-size: 13px;
-    margin-top: 6px;
-    font-weight: 600;
+  display: none;
+  color: #e74c3c;
+  font-size: 13px;
+  margin-top: 6px;
+  font-weight: 600;
 }
 
 .form-group.has-error .error-text {
-    display: block;
+  display: block;
 }
 
 .w-100 {
-    width: 100%;
+  width: 100%;
+}
+
+/* A valid, nonempty field gets a quiet green confirmation. */
+.contact-form .form-group.is-valid .form-control,
+.career-form .form-group.is-valid .form-control {
+  border-color: #59a77b;
+  background-color: #f6fcf8;
+}
+
+.contact-form .form-group.is-valid .form-control:focus,
+.career-form .form-group.is-valid .form-control:focus {
+  outline: none;
+  border-color: #398b60;
+  background-color: #f6fcf8;
+  box-shadow: 0 0 0 3px rgba(57, 139, 96, 0.12);
+}
+
+/* Invalid fields show the error clearly on blur and while being corrected. */
+.contact-form .form-group.has-error .form-control,
+.career-form .form-group.has-error .form-control {
+  border-color: #cf4545;
+  background-color: #fff8f8;
+}
+
+.contact-form .form-group.has-error .form-control:focus,
+.career-form .form-group.has-error .form-control:focus {
+  outline: none;
+  border-color: #cf4545;
+  box-shadow: 0 0 0 3px rgba(207, 69, 69, 0.11);
+}
+
+.contact-form .form-group .error-text,
+.career-form .form-group .error-text {
+  display: none;
+  color: #b4232e;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-top: 5px;
+  text-align: left;
+}
+
+.contact-form .form-group.has-error .error-text,
+.career-form .form-group.has-error .error-text {
+  display: block;
 }
 
 /* STREAMING_CHUNK: Responsive breakdown for mobile */
 @media (max-width: 767px) {
-    .contact-form-container {
-        padding: 25px 20px;
-    }
-    
-    .form-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
+  .contact-form-container {
+    padding: 25px 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }

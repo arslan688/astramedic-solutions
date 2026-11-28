@@ -44,12 +44,9 @@ include $_SERVER['DOCUMENT_ROOT'] . '/php/header.php';
         <div class="container">
             <div class="section-header text-center">
                 <h2 class="h2">Available Job Positions</h2>
-                <p>There are no job openings at the moment. We routinely hire talented individuals across multiple
-                    departments based on ongoing projects and
-                    company expansion.</p>
             </div>
 
-            <div class="jobs-grid">
+            <div class="jobs-grid" id="job-grid">
 
                 <!-- Job Card 1 -->
                 <div class="job-card shadow">
@@ -94,6 +91,11 @@ include $_SERVER['DOCUMENT_ROOT'] . '/php/header.php';
                 </div>
 
             </div>
+            <p id="no-jobs-message" class="no-jobs-message">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                There are no job openings at the moment. We routinely hire talented individuals
+                across multiple departments based on ongoing projects and company expansion.
+            </p>
         </div>
     </section>
 
@@ -105,10 +107,13 @@ include $_SERVER['DOCUMENT_ROOT'] . '/php/header.php';
             </div>
 
             <div class="career-form-wrapper">
-                <form action="/php/process-career.php" method="POST" enctype="multipart/form-data"
+                <form action="/php/process-career" method="POST" enctype="multipart/form-data"
                     class="career-form shadow">
 
                     <!-- Hidden Honeypot Field -->
+                    <input type="hidden" name="csrf_token"
+                        value="<?= htmlspecialchars($_SESSION['career_csrf'], ENT_QUOTES, 'UTF-8') ?>">
+
                     <input type="text" name="website_url_hp" class="hidden-honeypot" tabindex="-1" autocomplete="off">
 
                     <h3 class="h4">Personal Information</h3>
@@ -205,4 +210,5 @@ include $_SERVER['DOCUMENT_ROOT'] . '/php/header.php';
 </main>
 
 <script src="/scripts/careers.js" defer></script>
+<script src="/scripts/contact-validation.js" defer></script>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/php/footer.php'; ?>

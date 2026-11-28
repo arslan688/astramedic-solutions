@@ -36,7 +36,6 @@ include $_SERVER['DOCUMENT_ROOT'] . '/php/header.php';
                 </ul>
             </div>
             <div class="hs-hero-visual">
-                <!-- REPLACEABLE IMAGE: a fictional dashboard mockup, not real patient data. -->
                 <div class="hs-hero-frame">
                     <img src="/images/healthcare-software/hero-dashboard.svg" width="1040" height="770"
                         alt="Illustrative healthcare management dashboard showing patient appointments, departments and administrative modules"
@@ -180,11 +179,11 @@ include $_SERVER['DOCUMENT_ROOT'] . '/php/header.php';
         </div>
     </section>
 
-    <!-- BENEFITS (preserves existing concept) -->
+    <!-- BENEFITS  -->
     <section class="hs-section hs-benefits-section" id="benefits" aria-labelledby="hs-benefits-title">
         <div class="container">
             <div class="hs-section-heading hs-center">
-                <h2 id="hs-benefits-title">Key Benefits for Your Healthcare Facility</h2>
+                <h2 class="h2" id="hs-benefits-title">Key Benefits for Your Healthcare Facility</h2>
                 <p>Bring clinical and administrative work into a more organized system while keeping patient care at the
                     center.</p>
             </div>
@@ -245,13 +244,10 @@ include $_SERVER['DOCUMENT_ROOT'] . '/php/header.php';
                     System <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
             <div class="hs-split-visual">
-                <!-- REPLACEABLE IMAGE: hospital system dashboard sample. -->
                 <div class="hs-visual-frame"><img src="/images/healthcare-software/hims-modules.svg" width="900"
                         height="720" loading="lazy"
                         alt="Illustrative hospital management software screen with OPD, admissions, laboratory and pharmacy modules">
                 </div>
-                <p class="hs-visual-caption">Illustrative interface — final software modules and screens depend on
-                    project requirements.</p>
             </div>
         </div>
     </section>
@@ -260,7 +256,6 @@ include $_SERVER['DOCUMENT_ROOT'] . '/php/header.php';
     <section class="hs-section hs-custom-section" id="custom-software" aria-labelledby="hs-custom-title">
         <div class="container hs-custom-grid">
             <div class="hs-custom-visual">
-                <!-- REPLACEABLE IMAGE: laboratory/clinic workflow illustration. -->
                 <div class="hs-visual-frame"><img src="/images/healthcare-software/custom-workflow.svg" width="900"
                         height="720" loading="lazy"
                         alt="Illustrative laboratory and clinic workflow dashboard with test records and task progress">
@@ -378,7 +373,6 @@ include $_SERVER['DOCUMENT_ROOT'] . '/php/header.php';
             </div>
             <div class="hs-portfolio-feature">
                 <div class="hs-portfolio-screen">
-                    <!-- REPLACEABLE IMAGE: patient portal sample. -->
                     <img src="/images/healthcare-software/patient-portal.svg" width="900" height="560" loading="lazy"
                         alt="Illustrative patient portal interface with appointment scheduling and visit information">
                 </div>

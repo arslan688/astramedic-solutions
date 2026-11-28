@@ -543,3 +543,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+// Show message only when no job positions are available in HTML.
+
+const jobGrid = document.getElementById("job-grid");
+const noJobsMessage = document.getElementById("no-jobs-message");
+
+if (jobGrid && noJobsMessage) {
+  noJobsMessage.style.display = jobGrid.querySelector(".job-card")
+    ? "none"
+    : "block";
+}

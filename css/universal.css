@@ -9,7 +9,8 @@
   --color-accent: #d80000;
   --color-text-dark: #000000;
   --color-bg-site: #ffffff;
-  --color-bg-section-blue: #f5f8fc;
+  /* --color-bg-section-blue: #f5f8fc; */
+  --color-bg-section-blue: #e1eeff;
   --color-bg-dark: #090d0f;
   --color-bg-section-light: #ffffffa8;
   --color-bg-gradient: linear-gradient(135deg, #ffffff 0%, #eaf2f8 100%);

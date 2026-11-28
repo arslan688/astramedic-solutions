@@ -1315,7 +1315,8 @@
 .dm-why-section,
 .dm-audience-section,
 .dm-process-section,
-.dm-faq-section {
+.dm-faq-section,
+.dm-contact-section {
   padding: 88px 0;
 }
 
@@ -1757,7 +1758,7 @@
 /* FAQ accordion styling follows the AstraCrew interaction pattern. */
 .dm-faq-section {
   padding: 80px 20px;
-  background-color: var(--color-bg-site);
+  background-color: var(--color-bg-section-blue);
 }
 
 .dm-faq-section .faq-container {

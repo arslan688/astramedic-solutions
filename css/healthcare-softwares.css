@@ -16,14 +16,7 @@
 .page-healthcare-softwares .hs-section {
   padding: 90px 0;
 }
-.page-healthcare-softwares h1,
-.page-healthcare-softwares h2,
-.page-healthcare-softwares h3 {
-  color: var(--color-primary);
-}
-.page-healthcare-softwares p {
-  line-height: 1.75;
-}
+
 .page-healthcare-softwares .hs-section-heading {
   max-width: 770px;
   margin: 0 0 42px;
@@ -109,23 +102,35 @@
   padding: 105px 0 106px;
   background:
     radial-gradient(
-      ellipse at 92% 14%,
-      rgba(176, 213, 248, 0.57),
-      transparent 42%
+      circle at 75% 45%,
+      rgba(25, 118, 165, 0.28) 0%,
+      transparent 45%
     ),
-    linear-gradient(128deg, #fff 10%, #f7fbff 61%, #edf5fc 100%);
+    radial-gradient(
+      circle at 18% 12%,
+      rgba(20, 130, 155, 0.16) 0%,
+      transparent 35%
+    ),
+    linear-gradient(173deg, #070d19 0%, #0b192c 50%, #070d19 100%);
   isolation: isolate;
 }
 .page-healthcare-softwares .hs-hero::before {
   content: "";
   position: absolute;
+  top: 12%;
+  right: 6%;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.45) 0%,
+    rgba(59, 130, 246, 0.15) 60%,
+    transparent 100%
+  );
+  filter: blur(18px);
   z-index: -1;
-  right: 0;
-  top: 65px;
-  width: min(40vw, 590px);
-  height: 425px;
-  background: rgba(219, 234, 249, 0.42);
-  border-radius: 52% 0 0 52%;
+  pointer-events: none;
 }
 .page-healthcare-softwares .hs-hero-grid {
   display: grid;
@@ -140,7 +145,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--color-primary);
+  color: var(--color-bg-section-blue);
   font: 800 11px/1.5 var(--font-heading, Manrope, sans-serif);
   text-transform: uppercase;
   letter-spacing: 0.11em;
@@ -155,20 +160,20 @@
   box-shadow: 0 0 0 5px rgba(216, 0, 0, 0.08);
 }
 .page-healthcare-softwares .hs-hero h1 {
-  color: var(--color-secondary);
+  color: var(--color-bg-site);
   font-size: clamp(2.45rem, 4.05vw, 4.1rem);
   line-height: 1.11;
   letter-spacing: -0.05em;
   margin-bottom: 19px;
 }
 .page-healthcare-softwares .hs-hero h1 span {
-  color: var(--color-primary);
   display: block;
+  color: var(--color-bg-section-blue);
 }
 .page-healthcare-softwares .hs-hero-subtitle {
   font: 800 clamp(14px, 1.25vw, 17px)/1.5
     var(--font-heading, Manrope, sans-serif);
-  color: #254e78;
+  color: var(--color-bg-section-blue);
   margin-bottom: 16px;
 }
 .page-healthcare-softwares .hs-hero-lead {
@@ -196,7 +201,7 @@
   font-weight: 700;
 }
 .page-healthcare-softwares .hs-hero-tags i {
-  color: #138563;
+  color: var(--color-accent);
   margin-right: 5px;
 }
 .page-healthcare-softwares .hs-hero-visual {
@@ -206,10 +211,10 @@
 .page-healthcare-softwares .hs-hero-frame {
   padding: 14px;
   border-radius: 22px;
-  border: 1px solid #d6e3f0;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 26px 65px rgba(0, 40, 92, 0.16);
-  transform: rotate(1deg);
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.18),
+    0 8px 20px rgba(36, 107, 190, 0.12),
+    0 0 35px rgba(76, 110, 245, 0.08);
 }
 .page-healthcare-softwares .hs-hero-frame img {
   width: 100%;
@@ -253,21 +258,48 @@
 }
 
 /* SOLUTION CARDS */
+
 .page-healthcare-softwares .hs-solutions-section {
   background: #fff;
+  background: linear-gradient(
+    180deg,
+    #070d19 0%,
+    #070d19 1%,
+    white 25%,
+    white 50%,
+    white 55%,
+    var(--color-bg-section-blue) 100%
+  );
 }
+
+.hs-solutions-section .hs-section-heading {
+  color: var(--color-bg-site);
+}
+
+.hs-solutions-section .hs-section-heading h2 {
+  color: var(--color-bg-site);
+}
+
 .page-healthcare-softwares .hs-solutions-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
+
 .page-healthcare-softwares .hs-solution-card {
+  /* Default fallback theme */
+  --card-accent: #1d4ed8;
+  --card-bg: #eff6ff;
+  --card-border: #dbeafe;
+
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
-  padding: 32px 28px;
-  border: 1px solid var(--color-bg-section-blue);
+  padding: 32px 28px 36px;
+  border: 1px solid var(--card-border);
   border-radius: 15px;
   background: #fff;
   box-shadow: 0 4px 20px rgba(0, 40, 92, 0.035);
@@ -276,11 +308,66 @@
     box-shadow 0.22s ease,
     border-color 0.22s ease;
 }
+
+/* Colored bottom accent bar matching the redesigned cards */
+.page-healthcare-softwares .hs-solution-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--card-accent);
+}
+
 .page-healthcare-softwares .hs-solution-card:hover {
   transform: translateY(-5px);
-  box-shadow: var(--hs-shadow);
-  border-color: #bdcee1;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+  border-color: var(--card-accent);
 }
+
+/* 1. Hospital Management Software — Royal Blue */
+.page-healthcare-softwares .hs-solution-card:nth-child(1) {
+  --card-accent: #1d4ed8;
+  --card-bg: #eff6ff;
+  --card-border: #dbeafe;
+}
+
+/* 2. Clinic Management Software — Teal */
+.page-healthcare-softwares .hs-solution-card:nth-child(2) {
+  --card-accent: #0d9488;
+  --card-bg: #f0fdfa;
+  --card-border: #ccfbf1;
+}
+
+/* 3. Laboratory Management Software — Purple */
+.page-healthcare-softwares .hs-solution-card:nth-child(3) {
+  --card-accent: #7c3aed;
+  --card-bg: #f5f3ff;
+  --card-border: #ede9fe;
+}
+
+/* 4. Patient Management System — Emerald Green */
+.page-healthcare-softwares .hs-solution-card:nth-child(4) {
+  --card-accent: #059669;
+  --card-bg: #ecfdf5;
+  --card-border: #d1fae5;
+}
+
+/* 5. Pharmacy & Medical Inventory Software — Coral / Orange */
+.page-healthcare-softwares .hs-solution-card:nth-child(5) {
+  --card-accent: #ea580c;
+  --card-bg: #fff7ed;
+  --card-border: #ffedd5;
+}
+
+/* 6. Online Appointments & Patient Portals — Indigo */
+.page-healthcare-softwares .hs-solution-card:nth-child(6) {
+  --card-accent: #4f46e5;
+  --card-bg: #eef2ff;
+  --card-border: #e0e7ff;
+}
+
 .page-healthcare-softwares .hs-card-icon {
   display: grid;
   place-items: center;
@@ -288,27 +375,44 @@
   height: 55px;
   margin-bottom: 23px;
   border-radius: 14px;
-  color: var(--color-primary);
-  background: #edf4fc;
+  color: var(--card-accent);
+  background: var(--card-bg);
   font-size: 22px;
+  transition: transform 0.22s ease;
 }
-.page-healthcare-softwares .hs-solution-card:nth-child(3n + 2) .hs-card-icon {
-  background: #f0f7f9;
+
+.page-healthcare-softwares .hs-solution-card:hover .hs-card-icon {
+  transform: scale(1.05);
 }
+
 .page-healthcare-softwares .hs-solution-card h3 {
   font-size: 18px;
   line-height: 1.37;
   min-height: 49px;
   margin-bottom: 12px;
 }
+
 .page-healthcare-softwares .hs-solution-card p {
   font-size: 14px;
   margin-bottom: 22px;
 }
+
 .page-healthcare-softwares .hs-solution-card .hs-text-link {
   margin-top: auto;
+  color: var(--card-accent);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
+.page-healthcare-softwares .hs-solution-card .hs-text-link i {
+  transition: transform 0.2s ease;
+}
+
+.page-healthcare-softwares .hs-solution-card .hs-text-link:hover i {
+  transform: translateX(4px);
+}
 /* FEATURE LIST */
 .page-healthcare-softwares .hs-features-section {
   background: var(--color-bg-section-blue);
@@ -349,12 +453,15 @@
 
 /* BENEFITS */
 .page-healthcare-softwares .hs-benefits-section {
-  background: #fff;
+  background: var(--color-primary);
 }
 .page-healthcare-softwares .hs-benefits-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
+}
+.hs-benefits-section .h2 {
+  color: var(--color-bg-site);
 }
 .page-healthcare-softwares .hs-benefit-card {
   min-width: 0;
@@ -362,7 +469,7 @@
   overflow: hidden;
   padding: 32px 24px 28px;
   border: 1px solid #dfe9f4;
-  background: #fff;
+  background: var(--color-bg-section-blue);
   border-radius: 15px;
   box-shadow: 0 7px 26px rgba(0, 40, 92, 0.035);
 }
@@ -374,10 +481,16 @@
   background: var(--color-primary);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.2s ease;
+  transition: transform 0.3s ease;
 }
 .page-healthcare-softwares .hs-benefit-card:hover::after {
   transform: scaleX(1);
+}
+.page-healthcare-softwares .hs-benefit-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 40, 92, 0.08),
+    0 12px 28px rgba(15, 23, 42, 0.08);
 }
 .page-healthcare-softwares .hs-benefit-index {
   position: absolute;
@@ -465,12 +578,6 @@
   height: auto;
   border-radius: 10px;
   background: #edf3fa;
-}
-.page-healthcare-softwares .hs-visual-caption {
-  font-size: 11px;
-  text-align: center;
-  margin: 13px 0 0;
-  color: #64758a;
 }
 
 /* CUSTOM SOFTWARE */
@@ -769,7 +876,7 @@
 /* CONTACT */
 .page-healthcare-softwares .hs-contact-section {
   padding: 90px 0 96px;
-  background: linear-gradient(180deg, #f0f6fc 0%, #fff 100%);
+  background: linear-gradient(180deg, #0077ef 0%, #fff 100%);
 }
 .page-healthcare-softwares .hs-contact-heading {
   max-width: 720px;
@@ -783,6 +890,7 @@
 .page-healthcare-softwares .hs-contact-heading p {
   font-size: 15px;
   margin: 0;
+  color: var(--color-bg-site);
 }
 .page-healthcare-softwares .hs-contact-section .contact-form-container {
   max-width: 800px;

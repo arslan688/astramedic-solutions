@@ -770,7 +770,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/php/header.php';
     </section>
 
     <!-- Frequently Asked Questions -->
-    <section class="dm-faq-section bg-white" aria-labelledby="faq-title">
+    <section class="dm-faq-section" aria-labelledby="faq-title">
         <div class="faq-container">
             <div class="faq-header">
                 <h2 id="faq-title" class="faq-heading">Frequently Asked Questions</h2>

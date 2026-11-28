@@ -101,7 +101,7 @@ $renderField = static function (string $name, array $field) use ($e): void {
 
 <div class="contact-form-container">
 
-    <form id="contactForm" class="contact-form" action="/php/process-contact.php" method="POST">
+    <form id="contactForm" class="contact-form" action="/php/process-contact" method="POST">
 
         <!-- Identify and verify the form configuration -->
         <input type="hidden" name="form_key" value="<?= $e($contactFormKey) ?>">
@@ -109,6 +109,11 @@ $renderField = static function (string $name, array $field) use ($e): void {
         <input type="hidden" name="form_sig" value="<?= $e($formSignature) ?>">
 
         <input type="hidden" name="csrf_token" value="<?= $e($_SESSION['contact_csrf']) ?>">
+
+        <div class="astramedic-hp" aria-hidden="true">
+            <label for="cf-hp">Leave this field empty</label>
+            <input type="text" id="cf-hp" name="website_url_hp" autocomplete="off" tabindex="-1">
+        </div>
 
         <!-- Full Name -->
         <?php $renderField('full_name', $fields['full_name']); ?>
