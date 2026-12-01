@@ -1,0 +1,15 @@
+/* AstraMedic Careers module styles. Load after admin-dashboard.css and admin-inquiries.css. */
+.am-careers-main { max-width: 1600px; }
+.am-applications-table { min-width: 880px; }
+.am-applications-table td strong { max-width: 320px; }
+.am-career-url { color: #17548c !important; text-decoration: underline; overflow-wrap: anywhere; }
+.am-career-url:hover { color: #00285c !important; }
+.am-career-cv { padding: 3px 21px 24px; }
+.am-career-filename { margin: 0 0 5px; color: #203d59; font-size: 13px; font-weight: 750; overflow-wrap: anywhere; }
+.am-career-filemeta { margin: 0 0 18px; color: #6b7f95; font-size: 12px; }
+.am-career-cv form { margin: 0; }
+.am-career-cv small { display: block; margin-top: 12px; font-size: 11px; line-height: 1.65; color: #6c8197; }
+.am-career-cv .am-empty { padding: 8px 0; }
+@media (max-width: 650px) {
+  .am-career-cv { padding: 4px 16px 18px; }
+}
