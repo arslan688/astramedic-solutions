@@ -1,11 +1,11 @@
 <?php
-/** Administrator-only CSV export of audit history, for backup before cleanup. */
+/** Authorized admins CSV export of audit history, for backup before cleanup. */
 declare(strict_types=1);
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/cleanup-data.php';
 adminSecurityHeaders();
 header('X-Robots-Tag: noindex, nofollow, noarchive');
-$user = adminRequireAuth(['administrator']);
+$user = adminRequireAuth(['super_admin', 'sub_admin']);
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
     header('Allow: GET'); http_response_code(405); exit('Method not allowed.');
 }

@@ -1,12 +1,12 @@
 <?php
-/** Administrator-only two-stage activity log purge. */
+/** Authorized admins two-stage activity log purge. */
 declare(strict_types=1);
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/cleanup-data.php';
 require_once __DIR__ . '/includes/cleanup-shell.php';
 adminSecurityHeaders();
 header('X-Robots-Tag: noindex, nofollow, noarchive');
-$user = adminRequireAuth(['administrator']);
+$user = adminRequireAuth(['super_admin', 'sub_admin']);
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST'); http_response_code(405); exit('Method not allowed.');
 }
@@ -60,7 +60,7 @@ try {
 cleanupPageOpen($user, 'Confirm log deletion', $csrf, 'activity');
 ?>
 <a class="am-back-link" href="/admin/activity-logs.php">← Back to activity logs</a>
-<div class="am-page-heading"><div><p class="am-eyebrow">ADMINISTRATOR ONLY</p><h1>Confirm log deletion</h1></div></div>
+<div class="am-page-heading"><div><p class="am-eyebrow">AUTHORIZED ADMINS</p><h1>Confirm log deletion</h1></div></div>
 <?php if ($errorText !== ''): ?>
 <div class="am-notice am-notice-error" role="alert"><?= adminEscape($errorText) ?></div>
 <p><a class="am-secondary-btn" href="/admin/activity-logs.php">Return to logs</a></p>

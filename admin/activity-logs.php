@@ -7,7 +7,7 @@ require_once __DIR__ . '/includes/cleanup-data.php';
 require_once __DIR__ . '/includes/cleanup-shell.php';
 adminSecurityHeaders();
 header('X-Robots-Tag: noindex, nofollow, noarchive');
-$user = adminRequireAuth(['administrator']);
+$user = adminRequireAuth(['super_admin', 'sub_admin']);
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
     header('Allow: GET'); http_response_code(405); exit('Method not allowed.');
 }
@@ -27,7 +27,7 @@ $notice = $_SESSION['am_audit_notice'] ?? null;
 unset($_SESSION['am_audit_notice']);
 cleanupPageOpen($user, 'Activity logs', $csrf, 'activity');
 ?>
-<div class="am-page-heading"><div><p class="am-eyebrow">ADMINISTRATOR ONLY</p><h1>Activity logs</h1>
+<div class="am-page-heading"><div><p class="am-eyebrow">AUTHORIZED ADMINS</p><h1>Activity logs</h1>
     <p>Review who changed records, downloaded CVs, signed in, or performed maintenance.</p></div>
     <span class="am-count-pill"><?= number_format($listing['total']) ?> matching</span>
 </div>

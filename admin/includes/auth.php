@@ -179,6 +179,7 @@ function adminCurrentUser(): ?array
     }
 
     if (!$user || (int) $user['is_active'] !== 1
+        || !in_array((string) $user['role'], ['super_admin', 'sub_admin'], true)
         || !isset($session['credential_tag']) || !is_string($session['credential_tag'])
         || !hash_equals($session['credential_tag'], hash('sha256', $user['password_hash']))) {
         unset($_SESSION['admin_auth']);

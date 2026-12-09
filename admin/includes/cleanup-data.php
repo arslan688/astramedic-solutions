@@ -89,13 +89,13 @@ function cleanupAdminPassword(PDO $db, array $actor, mixed $password): void
     if (!is_string($password) || $password === '' || strlen($password) > 1024) {
         throw new DomainException('Enter your current administrator password.');
     }
-    $stmt = $db->prepare('SELECT password_hash FROM admin_users WHERE id = :id AND is_active = 1 AND role = :role');
-    $stmt->execute([':id' => (int) $actor['id'], ':role' => 'administrator']);
+    $stmt = $db->prepare("SELECT password_hash FROM admin_users WHERE id = :id AND is_active = 1 AND role IN ('super_admin', 'sub_admin')");
+    $stmt->execute([':id' => (int) $actor['id']]);
     $hash = $stmt->fetchColumn();
     if (!is_string($hash) || !password_verify($password, $hash)) {
         $attempts['count'] = (int) $attempts['count'] + 1;
         $_SESSION['am_cleanup_password_attempts'] = $attempts;
-        throw new DomainException('Administrator password was not accepted.');
+        throw new DomainException('Admin password was not accepted.');
     }
     unset($_SESSION['am_cleanup_password_attempts']);
 }

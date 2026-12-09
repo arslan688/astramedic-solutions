@@ -2,12 +2,13 @@
 /** Review/update a career application. */
 declare(strict_types=1);
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/email-status-panel.php';
 require_once __DIR__ . '/includes/dashboard-data.php';
 require_once __DIR__ . '/includes/career-data.php';
 require_once __DIR__ . '/includes/career-shell.php';
 adminSecurityHeaders();
 header('X-Robots-Tag: noindex, nofollow, noarchive');
-$user = adminRequireAuth(['administrator', 'hr']);
+$user = adminRequireAuth(['super_admin', 'sub_admin']);
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if (!in_array($method, ['GET', 'POST'], true)) {
     header('Allow: GET, POST');
@@ -88,6 +89,7 @@ careerPageOpen($user, 'Application #' . $id, $csrf);
 
 <div class="am-detail-grid">
     <div class="am-detail-main">
+        <?php amRenderEmailStatusPanel($db, $user, 'career_application', $id); ?>
         <section class="am-panel am-detail-section" aria-labelledby="applicant-info">
             <div class="am-panel-heading"><div><h2 id="applicant-info">Applicant information</h2><p>Submitted with the application.</p></div></div>
             <dl class="am-detail-list">
@@ -179,13 +181,13 @@ careerPageOpen($user, 'Application #' . $id, $csrf);
                 <div class="am-field">
                     <label for="career-notes">Internal HR notes</label>
                     <textarea id="career-notes" name="admin_notes" rows="9" maxlength="10000" placeholder="Record interview notes, follow-up dates, and next actions..."><?= adminEscape((string) ($application['admin_notes'] ?? '')) ?></textarea>
-                    <small>Visible only to HR and Administrator. Do not store passwords or unnecessary sensitive information. Maximum 12,000 bytes.</small>
+                    <small>Visible to Super Admin and Sub Admin. Do not store passwords or unnecessary sensitive information. Maximum 12,000 bytes.</small>
                 </div>
                 <button class="am-primary-btn am-save-btn" type="submit">Save changes</button>
             </form>
         </section>
 
-        <?php if ($user['role'] === 'administrator'): ?>
+        <?php if (in_array($user['role'], ['super_admin', 'sub_admin'], true)): ?>
         <section class="am-panel am-detail-section am-cleanup-delete-card" aria-labelledby="delete-career">
             <div class="am-panel-heading"><div><h2 id="delete-career">Delete application</h2>
                 <p>This permanently removes this entry and its linked email notifications.</p></div></div>
@@ -196,5 +198,5 @@ careerPageOpen($user, 'Application #' . $id, $csrf);
         <?php endif; ?>
     </div>
 </div>
-<p class="am-footer-note">Only Administrator and HR roles may view or edit applications. Changes and CV downloads are recorded in the activity log.</p>
+<p class="am-footer-note">Both Super Admin and Sub Admin roles may view or edit applications. Changes and CV downloads are recorded in the activity log.</p>
 <?php careerPageClose(); ?>

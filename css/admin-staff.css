@@ -1,0 +1,46 @@
+/* AstraMedic Solutions — Staff Accounts and password management. */
+.am-staff-main {max-width:1400px}
+.am-staff-heading {flex-wrap:wrap}
+.am-staff-card{background:#fff;border:1px solid #e0e8f1;border-radius:13px;overflow:hidden;margin:0 0 22px;box-shadow:0 4px 14px rgba(0,29,67,.025)}
+.am-staff-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 22px;border-bottom:1px solid #e8edf4}
+.am-staff-card-top h2{font:800 16px/1.3 Manrope,sans-serif;margin:0;color:#00285c}
+.am-staff-card-top span{font-size:12px;color:#687b91}
+.am-staff-filters{display:flex;gap:12px;align-items:end;flex-wrap:wrap;padding:20px 22px}
+.am-staff-filters label{display:grid;gap:7px;flex:1 1 185px;font-size:12px;font-weight:700;color:#415771}
+.am-staff-form{padding:24px 26px}
+.am-staff-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
+.am-staff-fields label,.am-staff-confirm{display:grid;gap:9px;color:#355069;font-size:12px;font-weight:700}
+.am-staff-fields label span,.am-staff-confirm span{color:#bc293b}
+.am-staff-filters input,.am-staff-filters select,.am-staff-form input:not([type="checkbox"]),.am-staff-form select{font:inherit;font-size:13px;color:#173453;min-height:42px;width:100%;border:1px solid #bac9da;border-radius:8px;padding:10px 12px;background:#fff}
+.am-staff-filters input:focus,.am-staff-filters select:focus,.am-staff-form input:focus,.am-staff-form select:focus{outline:2px solid rgba(2,116,190,.2);border-color:#0274be}
+.am-staff-primary,.am-staff-secondary{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:8px;padding:11px 16px;font:700 12px/1.5 'Open Sans',sans-serif;cursor:pointer;text-decoration:none!important;min-height:42px}
+.am-staff-primary{background:#00285c;color:white!important;border:1px solid #00285c}
+.am-staff-primary:hover{background:#001d43}
+.am-staff-secondary{background:#fff;color:#00285c!important;border:1px solid #c2d2e4}
+.am-staff-secondary:hover{background:#f5f8fb}
+.am-staff-table{min-width:820px}
+.am-staff-table td{overflow-wrap:anywhere}
+.am-staff-badge{display:inline-flex;border-radius:20px;font-size:11px;font-weight:700;padding:5px 10px}
+.am-staff-on{background:#e7f6ed;color:#1f7046}.am-staff-off{background:#f0f2f5;color:#596979}
+.am-staff-link{color:#00589c!important;text-decoration:underline!important;font-size:12px;font-weight:700}
+.am-staff-pages{display:flex;gap:16px;align-items:center;justify-content:flex-end;padding:16px 22px;border-top:1px solid #e8edf4;font-size:12px}
+.am-staff-pages a{font-weight:700;color:#00589c;text-decoration:underline!important}
+.am-staff-separator{height:1px;background:#edf1f5;margin:24px 0}
+.am-staff-form h3{font:800 14px Manrope,sans-serif;margin:0 0 15px;color:#00285c}
+.am-staff-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.am-staff-confirm{max-width:450px;margin-top:20px}
+.am-staff-hint,.am-staff-footnote{font-size:12px;line-height:1.7;color:#6d7e90;margin:12px 0 0}
+.am-staff-check{display:flex!important;flex-direction:row;align-items:center;gap:12px!important;font-size:13px!important}
+.am-staff-check input{width:18px;height:18px;accent-color:#00285c}
+.am-staff-notice{padding:15px 18px;border-radius:9px;margin:0 0 20px;font-size:13px;line-height:1.5}
+.am-staff-notice ul{margin:6px 0 0 20px;padding:0}
+.am-staff-error{background:#fff4f4;color:#8e2633;border:1px solid #e9bcc2}
+.am-staff-success{background:#eefaf3;color:#236944;border:1px solid #b6dcc7}
+.am-staff-reset{border-top:3px solid #adc6e1}
+.am-staff-password-card{max-width:720px}
+@media(max-width:730px){.am-staff-fields{grid-template-columns:1fr}.am-staff-form{padding:18px}.am-staff-card-top,.am-staff-filters{padding:16px}.am-staff-heading a{white-space:normal}}
+
+/* Explicit destructive-action styling for permanent account deletion. */
+.am-staff-danger{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;padding:11px 16px;font:700 12px/1.5 'Open Sans',sans-serif;cursor:pointer;text-decoration:none;min-height:42px;background:#fff5f5;color:#a52330;border:1px solid #d68d96}
+.am-staff-danger:hover{background:#fce5e7;color:#821a25}
+.am-staff-danger:focus-visible{outline:3px solid rgba(165,35,48,.25);outline-offset:2px}

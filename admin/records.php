@@ -6,7 +6,7 @@ require_once __DIR__ . '/includes/cleanup-data.php';
 require_once __DIR__ . '/includes/cleanup-shell.php';
 adminSecurityHeaders();
 header('X-Robots-Tag: noindex, nofollow, noarchive');
-$user = adminRequireAuth(['administrator']);
+$user = adminRequireAuth(['super_admin', 'sub_admin']);
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
     header('Allow: GET'); http_response_code(405); exit('Method not allowed.');
 }
@@ -24,7 +24,7 @@ unset($_SESSION['am_cleanup_notice']);
 cleanupPageOpen($user, 'Data cleanup', $csrf, 'records');
 ?>
 <div class="am-page-heading">
-    <div><p class="am-eyebrow">ADMINISTRATOR ONLY</p><h1>Data cleanup</h1>
+    <div><p class="am-eyebrow">AUTHORIZED ADMINS</p><h1>Data cleanup</h1>
     <p>Remove selected submissions from their lists, or review an entire collection before clearing it.</p></div>
 </div>
 <?php if (is_string($notice)): ?><div class="am-notice am-notice-success" role="status"><?= adminEscape($notice) ?></div><?php endif; ?>

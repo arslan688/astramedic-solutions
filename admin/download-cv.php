@@ -6,7 +6,7 @@ require_once __DIR__ . '/includes/career-data.php';
 require_once dirname(__DIR__) . '/php/backend-helpers.php'; // Uses astramedicPrivateRoot() from your working career processor.
 adminSecurityHeaders();
 header('X-Robots-Tag: noindex, nofollow, noarchive');
-$user = adminRequireAuth(['administrator', 'hr']);
+$user = adminRequireAuth(['super_admin', 'sub_admin']);
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');

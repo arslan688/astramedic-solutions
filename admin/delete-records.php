@@ -6,7 +6,7 @@ require_once __DIR__ . '/includes/cleanup-data.php';
 require_once __DIR__ . '/includes/cleanup-shell.php';
 adminSecurityHeaders();
 header('X-Robots-Tag: noindex, nofollow, noarchive');
-$user = adminRequireAuth(['administrator']);
+$user = adminRequireAuth(['super_admin', 'sub_admin']);
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if (!in_array($method, ['GET', 'POST'], true)) {
     header('Allow: GET, POST'); http_response_code(405); exit('Method not allowed.');

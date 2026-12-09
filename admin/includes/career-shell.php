@@ -1,10 +1,10 @@
 <?php
-/** Layout for authorized HR and Administrator pages. */
+/** Layout for authorized admin pages. */
 declare(strict_types=1);
 
 function careerPageOpen(array $user, string $title, string $csrf): void
 {
-    $roleName = $user['role'] === 'administrator' ? 'Administrator' : 'Human Resources';
+    $roleName = $user['role'] === 'super_admin' ? 'Super Admin' : 'Sub Admin';
     ?>
 <!doctype html>
 <html lang="en">
@@ -19,6 +19,7 @@ function careerPageOpen(array $user, string $title, string $csrf): void
     <link rel="stylesheet" href="/css/admin-cleanup.css">
     <script src="/scripts/admin-cleanup.js" defer></script>
     <link rel="stylesheet" href="/css/admin-careers.css">
+    <link rel="stylesheet" href="/css/admin-mail.css">
 </head>
 <body class="am-dashboard">
 <div class="am-layout">
@@ -30,15 +31,15 @@ function careerPageOpen(array $user, string $title, string $csrf): void
         <nav class="am-navigation" aria-label="Main navigation">
             <span class="am-nav-caption">WORKSPACE</span>
             <a class="am-nav-link" href="/admin/index.php"><span aria-hidden="true">▦</span> Overview</a>
-            <?php if ($user['role'] === 'administrator'): ?>
-                <a class="am-nav-link" href="/admin/inquiries.php"><span aria-hidden="true">▤</span> Inquiries</a>
-            <?php endif; ?>
+            <a class="am-nav-link" href="/admin/inquiries.php"><span aria-hidden="true">▤</span> Inquiries</a>
             <a class="am-nav-link am-active" href="/admin/applications.php" aria-current="page"><span aria-hidden="true">▥</span> Applications</a>
-            <?php if ($user['role'] === 'administrator'): ?>
-                <a class="am-nav-link" href="/admin/activity-logs.php"><span aria-hidden="true">≡</span> Activity logs</a>
-                    <a class="am-nav-link" href="/admin/records.php"><span aria-hidden="true">⌫</span> Data cleanup</a>
-                    <span class="am-nav-link am-upcoming"><span aria-hidden="true">◎</span> Staff accounts <small>Soon</small></span>
+            <a class="am-nav-link" href="/admin/activity-logs.php"><span aria-hidden="true">≡</span> Activity logs</a>
+            <a class="am-nav-link" href="/admin/records.php"><span aria-hidden="true">⌫</span> Data cleanup</a>
+            <a class="am-nav-link" href="/admin/email-notifications.php"><span aria-hidden="true">✉</span> Email queue</a>
+            <?php if ($user['role'] === 'super_admin'): ?>
+                <a class="am-nav-link" href="/admin/staff.php"><span aria-hidden="true">◎</span> Staff accounts</a>
             <?php endif; ?>
+            <a class="am-nav-link" href="/admin/change-password.php"><span aria-hidden="true">&#128274;</span> My password</a>
         </nav>
         <div class="am-sidebar-bottom">Authorized AstraMedic staff only.</div>
     </aside>

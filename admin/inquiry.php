@@ -2,13 +2,14 @@
 /** Read or update one AstraMedic contact inquiry. */
 declare(strict_types=1);
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/email-status-panel.php';
 require_once __DIR__ . '/includes/dashboard-data.php';
 require_once __DIR__ . '/includes/inquiry-data.php';
 require_once __DIR__ . '/includes/inquiry-shell.php';
 adminSecurityHeaders();
 header('X-Robots-Tag: noindex, nofollow, noarchive');
 
-$user = adminRequireAuth(['administrator', 'sales']);
+$user = adminRequireAuth(['super_admin', 'sub_admin']);
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if ($method !== 'GET' && $method !== 'POST') {
     http_response_code(405);
@@ -92,6 +93,7 @@ inquiryPageOpen($user, 'Inquiry #' . $id, $csrf);
 
 <div class="am-detail-grid">
     <div class="am-detail-main">
+        <?php amRenderEmailStatusPanel($db, $user, 'contact_inquiry', $id); ?>
         <section class="am-panel am-detail-section" aria-labelledby="contact-information">
             <div class="am-panel-heading"><div><h2 id="contact-information">Contact information</h2><p>Details received with the submission.</p></div></div>
             <dl class="am-detail-list">
@@ -164,7 +166,7 @@ inquiryPageOpen($user, 'Inquiry #' . $id, $csrf);
             </form>
         </section>
 
-        <?php if ($user['role'] === 'administrator'): ?>
+        <?php if (in_array($user['role'], ['super_admin', 'sub_admin'], true)): ?>
         <section class="am-panel am-detail-section am-cleanup-delete-card" aria-labelledby="delete-inquiry">
             <div class="am-panel-heading"><div><h2 id="delete-inquiry">Delete inquiry</h2>
                 <p>This permanently removes this entry and its linked email notifications.</p></div></div>
@@ -175,5 +177,5 @@ inquiryPageOpen($user, 'Inquiry #' . $id, $csrf);
         <?php endif; ?>
     </div>
 </div>
-<p class="am-footer-note">This page is available to Administrator and Sales roles only. Changes are validated on the server and recorded together with audit entries.</p>
+<p class="am-footer-note">This page is available to Super Admin and Sub Admin roles. Changes are validated on the server and recorded together with audit entries.</p>
 <?php inquiryPageClose(); ?>

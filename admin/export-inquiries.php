@@ -7,7 +7,7 @@ require_once __DIR__ . '/includes/export-data.php';
 
 adminSecurityHeaders();
 header('X-Robots-Tag: noindex, nofollow, noarchive');
-$user = adminRequireAuth(['administrator', 'sales']);
+$user = adminRequireAuth(['super_admin', 'sub_admin']);
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
     http_response_code(405);

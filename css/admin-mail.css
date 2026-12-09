@@ -1,0 +1,55 @@
+/* AstraMedic email-queue monitor; layers over admin-dashboard.css */
+.am-mail-main{max-width:1480px}
+.am-mail-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0 24px}
+.am-mail-stat{background:#fff;border:1px solid #dce5f0;border-radius:12px;padding:19px 20px;box-shadow:0 4px 16px rgba(0,40,92,.035)}
+.am-mail-stat span{display:block;color:#65728a;font-size:13px;font-weight:600;margin-bottom:9px}
+.am-mail-stat strong{font-size:28px;color:#00285c;line-height:1.1}
+.am-mail-panel{background:#fff;border:1px solid #dce5f0;border-radius:12px;overflow:hidden}
+.am-mail-toolbar{display:flex;justify-content:space-between;align-items:end;gap:12px;padding:18px;flex-wrap:wrap;border-bottom:1px solid #e8edf4}
+.am-mail-filters{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.am-mail-filters label{font-size:13px;color:#43516a;display:flex;flex-direction:column;gap:6px;font-weight:600}
+.am-mail-filters select{min-width:150px;padding:9px 11px;color:#24354d;border:1px solid #cdd8e5;border-radius:7px;background:#fff}
+.am-mail-filters button,.am-mail-table button{background:#00285c;color:#fff;border:0;border-radius:7px;padding:9px 13px;font-size:13px;font-weight:700;cursor:pointer}
+.am-mail-filters button:hover,.am-mail-table button:hover{background:#00407a}
+.am-mail-filters a{font-size:13px;padding:10px;color:#00285c;text-decoration:underline}
+.am-mail-toolbar>span{font-size:13px;color:#66748a}
+.am-mail-table-scroll{overflow-x:auto}
+.am-mail-table{width:100%;border-collapse:collapse;min-width:920px;font-size:13px;text-align:left}
+.am-mail-table th{padding:13px 15px;background:#f7f9fc;color:#4a5871;font-weight:700;white-space:nowrap;border-bottom:1px solid #e6edf4}
+.am-mail-table td{padding:14px 15px;border-bottom:1px solid #edf1f6;vertical-align:top;color:#33425a;overflow-wrap:anywhere}
+.am-mail-table td strong{color:#1c3153;font-weight:650;display:block}
+.am-mail-table td small{display:block;font-size:12px;color:#718098;margin-top:6px;line-height:1.5}
+.am-mail-table td small a{color:#00569a;text-decoration:underline}
+.am-mail-table td .am-mail-error{color:#a64141;max-width:270px}
+.am-mail-status{display:inline-flex;font-weight:700;border-radius:20px;padding:3px 9px;font-size:11px;background:#e8edf3;color:#314259}
+.am-mail-status-sent{color:#286b48;background:#e8f5ed}
+.am-mail-status-pending{color:#8f6313;background:#fcf3dd}
+.am-mail-status-failed{color:#a13c3c;background:#fbeaea}
+.am-mail-status-processing{color:#265aa7;background:#e7f0ff}
+.am-mail-dash{color:#9ba6b8}
+.am-mail-pagination{display:flex;justify-content:space-between;gap:16px;padding:16px;align-items:center;font-size:13px;color:#52637c}
+.am-mail-pagination div{display:flex;gap:16px}
+.am-mail-pagination a{color:#00285c;font-weight:700;text-decoration:none}
+.am-mail-notice{border:1px solid #b5d5c1;background:#f0faf3;color:#1d623d;padding:12px 15px;border-radius:8px;margin:16px 0}
+.am-mail-hint{font-size:12px;line-height:1.7;color:#687890;margin-top:18px}
+@media (max-width:950px){.am-mail-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.am-mail-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.am-mail-stat{padding:13px}.am-mail-stat strong{font-size:23px}.am-mail-toolbar{align-items:stretch}.am-mail-filters{flex-direction:column;align-items:stretch}.am-mail-filters select{min-width:0}.am-mail-filters label{width:100%}}
+
+/* Step 10: clearer delivery history */
+.am-mail-toolbar-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:#66748a}
+.am-mail-refresh{display:inline-block;background:#eef4fb;border:1px solid #cddcef;border-radius:7px;padding:9px 12px;color:#00285c;text-decoration:none;font-weight:700}
+.am-mail-refresh:hover{background:#e3edf9}
+.am-mail-table{min-width:1140px}
+.am-mail-table td .am-mail-error{white-space:pre-wrap;max-width:320px}
+.am-mail-table td form{margin-top:8px}
+.am-email-events{list-style:none;margin:0;padding:16px 20px;display:grid;gap:12px}
+.am-email-events>li{border:1px solid #e3e9f1;border-radius:9px;padding:12px 14px;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.am-email-events-main{min-width:180px;flex:1}
+.am-email-events-main strong{display:block;color:#00285c;margin-bottom:6px;overflow-wrap:anywhere}
+.am-email-events-meta{font-size:12px;color:#68788c;line-height:1.6}
+.am-email-events-meta span{display:block}
+.am-email-events-error{margin-top:7px;color:#9a3636;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+.am-email-disclaimer{font-size:12px;color:#5a6d84;padding:0 20px 16px;margin:0;line-height:1.6}
+.am-email-empty{padding:18px 20px;color:#65728a;margin:0}
+.am-email-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.am-email-panel-heading a{color:#00285c;font-size:13px;text-decoration:underline}

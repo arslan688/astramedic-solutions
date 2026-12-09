@@ -43,7 +43,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $passwordMatches = password_verify($password, $hash);
             }
             $accepted = !$throttled && $account !== null
-                && (int) $account['is_active'] === 1 && $passwordMatches;
+                && (int) $account['is_active'] === 1
+                && in_array((string) $account['role'], ['super_admin', 'sub_admin'], true)
+                && $passwordMatches;
 
             if (!$accepted) {
                 if (!$throttled) {

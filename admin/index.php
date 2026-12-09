@@ -10,9 +10,8 @@ header('X-Robots-Tag: noindex, nofollow, noarchive');
 $user = adminRequireAuth();
 $role = (string) $user['role'];
 $roleLabels = [
-    'administrator' => 'Administrator',
-    'hr' => 'Human Resources',
-    'sales' => 'Sales',
+    'super_admin' => 'Super Admin',
+    'sub_admin' => 'Sub Admin',
 ];
 $roleName = $roleLabels[$role] ?? 'Staff';
 $csrf = adminCsrfToken();
@@ -57,11 +56,13 @@ $showActivity = $dashboard['activity'] !== null;
                 <?php if ($showApplications): ?>
                     <a class="am-nav-link" href="/admin/applications.php"><span aria-hidden="true">▥</span> Applications</a>
                 <?php endif; ?>
-                <?php if ($role === 'administrator'): ?>
-                    <a class="am-nav-link" href="/admin/activity-logs.php"><span aria-hidden="true">≡</span> Activity logs</a>
-                    <a class="am-nav-link" href="/admin/records.php"><span aria-hidden="true">⌫</span> Data cleanup</a>
-                    <span class="am-nav-link am-upcoming"><span aria-hidden="true">◎</span> Staff accounts <small>Soon</small></span>
+                <a class="am-nav-link" href="/admin/activity-logs.php"><span aria-hidden="true">≡</span> Activity logs</a>
+                <a class="am-nav-link" href="/admin/records.php"><span aria-hidden="true">⌫</span> Data cleanup</a>
+                <a class="am-nav-link" href="/admin/email-notifications.php"><span aria-hidden="true">✉</span> Email queue</a>
+                <?php if ($role === 'super_admin'): ?>
+                    <a class="am-nav-link" href="/admin/staff.php"><span aria-hidden="true">◎</span> Staff accounts</a>
                 <?php endif; ?>
+                <a class="am-nav-link" href="/admin/change-password.php"><span aria-hidden="true">&#128274;</span> My password</a>
             </nav>
             <div class="am-sidebar-bottom">Authorized AstraMedic staff only.</div>
         </aside>

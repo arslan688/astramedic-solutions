@@ -8,7 +8,7 @@ require_once __DIR__ . '/includes/inquiry-shell.php';
 adminSecurityHeaders();
 header('X-Robots-Tag: noindex, nofollow, noarchive');
 
-$user = adminRequireAuth(['administrator', 'sales']);
+$user = adminRequireAuth(['super_admin', 'sub_admin']);
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     header('Allow: GET');
     http_response_code(405);
@@ -113,7 +113,7 @@ inquiryPageOpen($user, 'Inquiries', $csrf);
     <?php if (!$listing['rows']): ?>
         <p class="am-empty">No inquiries match these filters. Try another search or clear the filters.</p>
     <?php else: ?>
-        <?php if ($user['role'] === 'administrator'): ?>
+        <?php if (in_array($user['role'], ['super_admin', 'sub_admin'], true)): ?>
         <form method="post" action="/admin/delete-records.php" class="am-cleanup-selection">
             <input type="hidden" name="csrf_token" value="<?= adminEscape($csrf) ?>">
             <input type="hidden" name="stage" value="preview">
@@ -124,7 +124,7 @@ inquiryPageOpen($user, 'Inquiries', $csrf);
             <table class="am-table am-inquiries-table">
                 <thead>
                     <tr>
-                        <?php if ($user['role'] === 'administrator'): ?>
+                        <?php if (in_array($user['role'], ['super_admin', 'sub_admin'], true)): ?>
                             <th scope="col"><input type="checkbox" class="am-select-page" aria-label="Select all visible records"></th>
                         <?php endif; ?>
                         <th scope="col">Contact</th>
@@ -139,7 +139,7 @@ inquiryPageOpen($user, 'Inquiries', $csrf);
                     <?php foreach ($listing['rows'] as $record): ?>
                         <?php [$statusLabel, $statusClass] = dashboardStatus((string) $record['status']); ?>
                         <tr>
-                            <?php if ($user['role'] === 'administrator'): ?>
+                            <?php if (in_array($user['role'], ['super_admin', 'sub_admin'], true)): ?>
                                 <td><input type="checkbox" class="am-row-select" name="ids[]" value="<?= (int)$record['id'] ?>" aria-label="Select record #<?= (int)$record['id'] ?>"></td>
                             <?php endif; ?>
                             <td>
@@ -156,7 +156,7 @@ inquiryPageOpen($user, 'Inquiries', $csrf);
                 </tbody>
             </table>
         </div>
-        <?php if ($user['role'] === 'administrator'): ?>
+        <?php if (in_array($user['role'], ['super_admin', 'sub_admin'], true)): ?>
             <div class="am-cleanup-toolbar"><span>Select individual records from this page.</span>
                 <button type="submit" class="am-danger-btn">Review deleting selected</button>
                 <a class="am-secondary-btn" href="/admin/records.php">Delete all / Data cleanup</a>
@@ -178,5 +178,5 @@ inquiryPageOpen($user, 'Inquiries', $csrf);
         <?php endif; ?>
     <?php endif; ?>
 </section>
-<p class="am-footer-note">Only Administrator and Sales accounts may view customer inquiries. Times are displayed in the MariaDB server time zone.</p>
+<p class="am-footer-note">Both Super Admin and Sub Admin accounts may view customer inquiries. Times are displayed in the MariaDB server time zone.</p>
 <?php inquiryPageClose(); ?>

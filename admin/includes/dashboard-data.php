@@ -14,7 +14,7 @@ function dashboardData(PDO $db, string $role): array
         'activity' => null,
     ];
 
-    if (in_array($role, ['administrator', 'sales'], true)) {
+    if (in_array($role, ['super_admin', 'sub_admin'], true)) {
         $contactCounts = $db->query(
             "SELECT COUNT(*) AS total,
                     COALESCE(SUM(CASE WHEN status = 'new' THEN 1 ELSE 0 END), 0) AS new_count,
@@ -25,7 +25,7 @@ function dashboardData(PDO $db, string $role): array
 
         $result['metrics'][] = ['label' => 'Total inquiries', 'value' => (int) $contactCounts['total'], 'hint' => 'All submitted contact forms', 'symbol' => 'IN'];
         $result['metrics'][] = ['label' => 'New inquiries', 'value' => (int) $contactCounts['new_count'], 'hint' => 'Awaiting first response', 'symbol' => 'NW'];
-        if ($role === 'sales') {
+        if (in_array($role, ['super_admin', 'sub_admin'], true)) {
             $result['metrics'][] = ['label' => 'Contacted', 'value' => (int) $contactCounts['contacted_count'], 'hint' => 'Initial response made', 'symbol' => 'CT'];
             $result['metrics'][] = ['label' => 'In progress', 'value' => (int) $contactCounts['progress_count'], 'hint' => 'Currently being handled', 'symbol' => 'IP'];
         }
@@ -38,7 +38,7 @@ function dashboardData(PDO $db, string $role): array
         )->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    if (in_array($role, ['administrator', 'hr'], true)) {
+    if (in_array($role, ['super_admin', 'sub_admin'], true)) {
         $careerCounts = $db->query(
             "SELECT COUNT(*) AS total,
                     COALESCE(SUM(CASE WHEN status = 'new' THEN 1 ELSE 0 END), 0) AS new_count,
@@ -49,7 +49,7 @@ function dashboardData(PDO $db, string $role): array
 
         $result['metrics'][] = ['label' => 'Applications', 'value' => (int) $careerCounts['total'], 'hint' => 'All career submissions', 'symbol' => 'AP'];
         $result['metrics'][] = ['label' => 'New applications', 'value' => (int) $careerCounts['new_count'], 'hint' => 'Awaiting HR review', 'symbol' => 'HR'];
-        if ($role === 'hr') {
+        if (in_array($role, ['super_admin', 'sub_admin'], true)) {
             $result['metrics'][] = ['label' => 'Reviewing', 'value' => (int) $careerCounts['reviewing_count'], 'hint' => 'Currently under review', 'symbol' => 'RV'];
             $result['metrics'][] = ['label' => 'Shortlisted', 'value' => (int) $careerCounts['shortlisted_count'], 'hint' => 'Potential candidates', 'symbol' => 'SL'];
         }
@@ -62,14 +62,14 @@ function dashboardData(PDO $db, string $role): array
         )->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    if ($role === 'administrator') {
+    if (in_array($role, ['super_admin', 'sub_admin'], true)) {
         $notificationCounts = $db->query(
             "SELECT COALESCE(SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END), 0) AS pending_count,
                     COALESCE(SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END), 0) AS failed_count
              FROM email_notifications"
         )->fetch(PDO::FETCH_ASSOC);
 
-        $result['metrics'][] = ['label' => 'Pending email', 'value' => (int) $notificationCounts['pending_count'], 'hint' => 'Awaiting SMTP configuration', 'symbol' => 'EM'];
+        $result['metrics'][] = ['label' => 'Pending email', 'value' => (int) $notificationCounts['pending_count'], 'hint' => 'Awaiting queue worker', 'symbol' => 'EM'];
         $result['metrics'][] = ['label' => 'Failed email', 'value' => (int) $notificationCounts['failed_count'], 'hint' => 'Requires attention', 'symbol' => 'FL'];
 
         $result['activity'] = $db->query(
